@@ -5,9 +5,9 @@
       <div class="nav-brand">MIROFISH</div>
       <div class="nav-links">
         <LanguageSwitcher />
-        <a href="https://github.com/666ghj/MiroFish" target="_blank" class="github-link">
-          {{ $t('nav.visitGithub') }} <span class="arrow">↗</span>
-        </a>
+        <button @click="handleLogout" class="logout-btn">
+          Logout
+        </button>
       </div>
     </nav>
 
@@ -214,10 +214,17 @@
 <script setup>
 import { ref, computed } from 'vue'
 import { useRouter } from 'vue-router'
+import { googleLogout } from 'vue3-google-login'
 import HistoryDatabase from '../components/HistoryDatabase.vue'
 import LanguageSwitcher from '../components/LanguageSwitcher.vue'
 
 const router = useRouter()
+
+const handleLogout = () => {
+  googleLogout()
+  localStorage.removeItem('mirofish_auth_token')
+  router.push('/login')
+}
 
 // 表单数据
 const formData = ref({
@@ -374,6 +381,22 @@ const startSimulation = () => {
 
 .github-link:hover {
   opacity: 0.8;
+}
+
+.logout-btn {
+  background: transparent;
+  color: var(--white);
+  border: 1px solid var(--border);
+  padding: 4px 12px;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.logout-btn:hover {
+  background: var(--orange);
+  border-color: var(--orange);
 }
 
 .arrow {

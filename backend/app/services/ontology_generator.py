@@ -119,9 +119,9 @@ B. **具体类型（8个，根据文本内容设计）**：
 
 ### 2. 关系类型设计
 
-- 数量：6-10个
+- 数量：4-6个
 - 关系应该反映社媒互动中的真实联系
-- 确保关系的 source_targets 涵盖你定义的实体类型
+- 确保关系的 source_targets 指向相关的实体类型 (注意：每个关系最多只列出2到3个最具代表性的 source_targets 组合，不要穷举所有可能性，避免输出过长！)
 
 ### 3. 属性设计
 
@@ -217,7 +217,7 @@ class OntologyGenerator:
         result = self.llm_client.chat_json(
             messages=messages,
             temperature=0.3,
-            max_tokens=4096
+            max_tokens=8192
         )
         
         # 验证和后处理

@@ -61,6 +61,10 @@ def create_app(config_class=Config):
         logger = get_logger('mirofish.request')
         logger.debug(f"响应: {response.status_code}")
         return response
+        
+    # Proteger todas las rutas API
+    from .utils.auth import protect_all_routes
+    protect_all_routes(app)
     
     # 注册蓝图
     from .api import graph_bp, simulation_bp, report_bp
